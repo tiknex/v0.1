@@ -1,3 +1,5 @@
+//g++ main.cpp funkcijos.cpp -o studentai
+//.\studentai
 #include <iostream>
 #include <iomanip>
 #include <string>
@@ -27,11 +29,11 @@ void programa(string konteinerio_pavadinimas){
     cout<<"5 - Nuskaityti duomenis is failo"<<endl;
     cout<<"6 - Padalinti faila i vargsiukus ir kietiakius"<<endl;
     cout<<"7 - Nuskaityti is failo ir isvesti galutini pazymi"<<endl;
-        cout<<"8 - Testuoti kelis kartus ir apskaiciuoti laiku vidurki"<<endl;
+    cout<<"8 - Testuoti kelis kartus ir apskaiciuoti laiku vidurki"<<endl;
     cout<<"Pasirinkite veiksma: ";
     cin>>pasirinkimas;
 
-    if(cin.fail()){                         //apsaugo nuo netinkamos iv
+    if(cin.fail()){                         //apsaugo nuo netinkamos ivesties
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
         cout<<"Netinkama ivestis, iveskite skaiciu."<<endl;
@@ -57,7 +59,7 @@ void programa(string konteinerio_pavadinimas){
         A.nd_rezultatai.push_back(atsitiktinis_skaicius_nd);
     }
         int atsitiktinis_skaicius_egz = rand() % 10 + 1;
-        A.egz_rezultatai.push_back(atsitiktinis_skaicius_egz);   
+        A.egz_rezultatai.push_back(atsitiktinis_skaicius_egz);
     } else {
     cout << "iveskite studento nd pazymius, kai baigsite iveskite -1" << endl;
     while (true) {
@@ -75,39 +77,36 @@ void programa(string konteinerio_pavadinimas){
     }
     studentai.push_back(A);
     cout<<"studentas pridetas"<<endl;
-        cout<<"Studento objekto adresas atmintyje: "<<&studentai.back()<<endl;
+    cout<<"Studento objekto adresas atmintyje: "<<&studentai.back()<<endl;
 
     } else if(pasirinkimas == 2){
-                rusiuoti(studentai, 3);   // 3 - pagal pavarde{
-            return a.pavarde < b.pavarde;
-        });
+        rusiuoti(studentai, 3);   // 3 - pagal pavarde
     if((int)studentai.size() > 100){
         cout<<"Per daug duomenu rodyti ekrane ("<<studentai.size()<<" studentu)."<<endl;
         cout<<"Rezultatai bus issaugoti i faila."<<endl;
         rasyti_i_faila_pagal_pavarde(studentai, "rezultatai.txt");
     } else {
-    cout<<left<<setw(15)<<"Pavarde"<<setw(15)<<"Vardas"<<setw(15)<<"Galutinis(vid.)"<<"/"<<setw(18)<<"Galutinis(med.)"<<"Adresas"<<endl;    
+    cout<<left<<setw(15)<<"Pavarde"<<setw(15)<<"Vardas"<<setw(15)<<"Galutinis(vid.)"<<"/"<<setw(18)<<"Galutinis(med.)"<<"Adresas"<<endl;
     cout<<string(70, '-')<<endl;
     cout<<fixed<<setprecision(2);
-        for(auto& s : studentai){
+    for(auto& s : studentai){
         double rezultatas1 = vidurkis(s.nd_rezultatai, s.egz_rezultatai);
         double rezultatas2 = mediana(s.nd_rezultatai, s.egz_rezultatai);
         cout <<left<<setw(15)<<s.pavarde
              <<setw(15)<<s.vardas
              <<setw(15)<<rezultatas1
-                          <<setw(18)<<rezultatas2
+             <<setw(18)<<rezultatas2
              <<&s
              <<endl;
     }
     cout<<defaultfloat<<setprecision(6);
-    }
     }
 
     } else if(pasirinkimas == 3){
         break;
     } else if(pasirinkimas == 4){
         int failu_kiekis;
-        cout<<"kiek failu norite sukurti?"<<endl;  
+        cout<<"kiek failu norite sukurti?"<<endl;
         cin>>failu_kiekis;
         for(int i = 0; i<failu_kiekis; i++){
             int studentu_kiekis;
@@ -123,9 +122,7 @@ void programa(string konteinerio_pavadinimas){
             cout<<"failas "<<failo_pavadinimas<<" sukurtas per "<<laikas.count()<<" s"<<endl;
         }
 
-    }
-    
-    else if(pasirinkimas == 5){
+    } else if(pasirinkimas == 5){
         string failo_pavadinimas;
         cout<<"iveskite failo pavadinima (pvz. kursiokai.txt): "<<endl;
         cin>>failo_pavadinimas;
@@ -140,21 +137,20 @@ void programa(string konteinerio_pavadinimas){
     cout<<"kaip rusiuoti rezultatus? 1 - pagal pazymi (didejancia tvarka), 2 - pagal varda"<<endl;
     cin>>budas;
 
-    vector<Studentas> vargsiukai;
-    vector<Studentas> kietiakiai;
+    Konteineris vargsiukai;
+    Konteineris kietiakiai;
 
     auto t1 = chrono::high_resolution_clock::now();
     nuskaityti_is_failo(studentai, failo_pavadinimas);
     auto t2 = chrono::high_resolution_clock::now();
     if(studentai.empty()){
-        cout<<"Faile nera studentu."<<endl; 
+        cout<<"Faile nera studentu."<<endl;
         continue;
     }
 
-    
     padalinti(studentai, vargsiukai, kietiakiai);
     auto t3 = chrono::high_resolution_clock::now();
-    
+
     rusiuoti(vargsiukai, budas);
     rusiuoti(kietiakiai, budas);
     auto t4 = chrono::high_resolution_clock::now();
@@ -180,9 +176,9 @@ void programa(string konteinerio_pavadinimas){
         cout<<"Koks failo pavadinimas?"<<endl;
         string failo_pavadinimas;
         cin>>failo_pavadinimas;
-    nuskaityti_is_failo(studentai, failo_pavadinimas);
-    rasyti_i_faila_pagal_pazymi(studentai, "galutinis.txt");
-        } else if (pasirinkimas == 8){
+        nuskaityti_is_failo(studentai, failo_pavadinimas);
+        rasyti_i_faila_pagal_pazymi(studentai, "galutinis.txt");
+    } else if (pasirinkimas == 8){
         string failo_pavadinimas;
         cout<<"iveskite sugeneruoto failo pavadinima (pvz. studentai1000.txt): "<<endl;
         cin>>failo_pavadinimas;
@@ -237,10 +233,10 @@ void programa(string konteinerio_pavadinimas){
     } else {
         cout<<"neteisingas pasirinkimas, bandykite dar karta."<<endl;
     }
-    
-    }
 
+    }
 }
+
 int main() {
     srand(time(0));
 
