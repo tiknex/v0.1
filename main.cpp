@@ -12,6 +12,7 @@
 #include "funkcijos.h"
 using namespace std;
 
+// Paklausia vartotojo, kuria dalijimo strategija naudoti
 int pasirinkti_strategija(){
     int strategija;
     cout<<"kokia dalijimo strategija naudoti?"<<endl;
@@ -24,6 +25,7 @@ int pasirinkti_strategija(){
     }
     return strategija;
 }
+
 template <typename Konteineris>
 void programa(string konteinerio_pavadinimas){
     Konteineris studentai;
@@ -140,20 +142,20 @@ void programa(string konteinerio_pavadinimas){
         cin>>failo_pavadinimas;
         nuskaityti_is_failo(studentai, failo_pavadinimas);
         cout<<"Duomenys nuskaityti is failo, ivesta studentu: "<<studentai.size()<<endl;
-     } else if(pasirinkimas == 6){
+    } else if(pasirinkimas == 6){
     string failo_pavadinimas;
     cout<<"iveskite sugeneruoto failo pavadinima (pvz. studentai1000.txt): "<<endl;
     cin>>failo_pavadinimas;
- 
+
     int budas;
     cout<<"kaip rusiuoti rezultatus? 1 - pagal pazymi (didejancia tvarka), 2 - pagal varda"<<endl;
     cin>>budas;
- 
+
     int strategija = pasirinkti_strategija();
- 
+
     Konteineris vargsiukai;
     Konteineris kietiakiai;
- 
+
     auto t1 = chrono::high_resolution_clock::now();
     nuskaityti_is_failo(studentai, failo_pavadinimas);
     auto t2 = chrono::high_resolution_clock::now();
@@ -162,7 +164,7 @@ void programa(string konteinerio_pavadinimas){
         continue;
     }
     size_t viso = studentai.size();
- 
+
     // kiet - konteineris, kuriame po padalinimo yra kietiakiai
     Konteineris& kiet = padalinti(strategija, studentai, vargsiukai, kietiakiai);
     auto t3 = chrono::high_resolution_clock::now();
@@ -170,16 +172,16 @@ void programa(string konteinerio_pavadinimas){
     rusiuoti(vargsiukai, budas);
     rusiuoti(kiet, budas);
     auto t4 = chrono::high_resolution_clock::now();
- 
+
     rasyti_i_faila_pagal_pazymi(vargsiukai, "vargsiukai.txt");
     rasyti_i_faila_pagal_pazymi(kiet, "kietiakiai.txt");
     auto t5 = chrono::high_resolution_clock::now();
- 
+
     chrono::duration<double> nuskaitymas = t2 - t1;
     chrono::duration<double> padalinimas = t3 - t2;
     chrono::duration<double> rusiavimas = t4 - t3;
     chrono::duration<double> isvedimas = t5 - t4;
- 
+
     cout<<"Studentu: "<<viso
         <<" (vargsiukai: "<<vargsiukai.size()
         <<", kietiakiai: "<<kiet.size()<<")"
@@ -196,7 +198,7 @@ void programa(string konteinerio_pavadinimas){
     nuskaityti_is_failo(studentai, failo_pavadinimas);
     rasyti_i_faila_pagal_pazymi(studentai, "galutinis.txt");
     cout<<"Galutiniai balai issaugoti i faila galutinis.txt"<<endl;
-        } else if (pasirinkimas == 8){
+    } else if (pasirinkimas == 8){
         string failo_pavadinimas;
         cout<<"iveskite sugeneruoto failo pavadinima (pvz. studentai1000.txt): "<<endl;
         cin>>failo_pavadinimas;
@@ -252,7 +254,6 @@ void programa(string konteinerio_pavadinimas){
         cout<<"Padalinimas i 2 grupes:   "<<suma_padalinimas / kartai<<" s"<<endl;
         cout<<"Rusiavimas:               "<<suma_rusiavimas / kartai<<" s"<<endl;
         cout<<"Isvedimas i 2 failus:     "<<suma_isvedimas / kartai<<" s"<<endl;
-
     } else {
         cout<<"neteisingas pasirinkimas, bandykite dar karta."<<endl;
     }
